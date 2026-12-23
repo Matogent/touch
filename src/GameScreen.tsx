@@ -1,12 +1,13 @@
 import { useKeepAwake } from 'expo-keep-awake';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
-import { AccessibilityInfo, Platform, Pressable, StyleSheet, Text, View, type ViewStyle } from 'react-native';
+import { AccessibilityInfo, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FingerDisc } from './components/FingerDisc';
 import { Flood } from './components/Flood';
 import { SettingsPanel } from './components/SettingsPanel';
+import { TouchSurface } from './components/TouchSurface';
 import type { Round } from './game/round';
 import { useRound } from './game/useRound';
 import { describeRules, type Settings } from './settings/settings';
@@ -57,7 +58,7 @@ export function GameScreen({ settings, onSettings }: Props) {
     <View style={styles.screen}>
       <StatusBar style={soleWinner ? 'dark' : 'light'} />
 
-      <View style={[StyleSheet.absoluteFill, webSurface]} testID="surface" {...touchHandlers}>
+      <TouchSurface handlers={touchHandlers}>
         <View style={styles.layer}>
           {soleWinner && <Flood key={round.number} finger={soleWinner} reduceMotion={reduceMotion} />}
           <View style={styles.message} accessibilityLiveRegion="polite">
@@ -77,7 +78,7 @@ export function GameScreen({ settings, onSettings }: Props) {
             />
           ))}
         </View>
-      </View>
+      </TouchSurface>
 
       {round.touching.length === 0 && (
         <Pressable
@@ -102,9 +103,6 @@ export function GameScreen({ settings, onSettings }: Props) {
     </View>
   );
 }
-
-// Sur le web, empêche le navigateur de prendre les doigts pour un défilement ou un zoom.
-const webSurface = Platform.OS === 'web' ? ({ touchAction: 'none', userSelect: 'none' } as ViewStyle) : null;
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.night, overflow: 'hidden' },

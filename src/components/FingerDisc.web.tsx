@@ -40,7 +40,7 @@ export const FingerDisc = memo(function FingerDisc(props: Props) {
 
   useLayoutEffect(() => {
     if (!reduceMotion) {
-      disc.current?.animate([{ transform: 'scale(0)' }, { transform: 'scale(1)' }], { duration: 260, easing: BOUNCE });
+      disc.current?.animate([{ transform: 'scale(0.6)' }, { transform: 'scale(1)' }], { duration: 140, easing: 'ease-out' });
     }
     // Seulement à l'arrivée du doigt.
     // eslint-disable-next-line react-hooks/exhaustive-deps
