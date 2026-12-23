@@ -10,3 +10,23 @@ export function setUpWeb() {
     });
   }
 }
+
+/** Le temps que les projecteurs se rejoignent sur le titre. */
+const INTRO_MS = 2100;
+
+/** Efface l'écran de chargement de `public/index.html`, une fois l'app prête et l'animation finie. */
+export function endIntro() {
+  const intro = document.getElementById('intro');
+  if (!intro) return;
+  const leave = () => {
+    intro.classList.add('fini');
+    setTimeout(() => intro.remove(), 500);
+  };
+  // `performance.now()` compte depuis l'ouverture de la page, donc un chargement lent n'ajoute pas d'attente.
+  const timer = setTimeout(leave, Math.max(0, INTRO_MS - performance.now()));
+  // Toucher l'écran passe l'animation.
+  intro.addEventListener('pointerdown', () => {
+    clearTimeout(timer);
+    leave();
+  });
+}

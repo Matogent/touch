@@ -1,11 +1,12 @@
 import { useFonts } from 'expo-font';
+import { useEffect } from 'react';
 import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { GameScreen } from './src/GameScreen';
 import { useSettings } from './src/settings/useSettings';
 import { colors } from './src/theme';
-import { setUpWeb } from './src/web';
+import { endIntro, setUpWeb } from './src/web';
 
 setUpWeb();
 
@@ -16,10 +17,15 @@ export default function App() {
     Figtree_700Bold: require('./assets/fonts/Figtree_700Bold.ttf'),
   });
   const [settings, setSettings] = useSettings();
+  const ready = settings !== null && (fontsLoaded || fontError !== null);
+
+  useEffect(() => {
+    if (ready) endIntro();
+  }, [ready]);
 
   return (
     <SafeAreaProvider style={{ backgroundColor: colors.shade }}>
-      {settings && (fontsLoaded || fontError) ? (
+      {settings && ready ? (
         <GameScreen settings={settings} onSettings={setSettings} />
       ) : (
         <View style={{ flex: 1, backgroundColor: colors.shade }} />
