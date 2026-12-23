@@ -2,6 +2,8 @@
 
 Chaque joueur pose un doigt sur l'écran, l'app tire au sort un ou plusieurs gagnants.
 
+**Jouer : [touch-phi.vercel.app](https://touch-phi.vercel.app)**, sur un téléphone ou une tablette. Le menu du navigateur permet de l'ajouter à l'écran d'accueil, et elle marche ensuite sans réseau.
+
 ![Réglages, compte à rebours, deux gagnants, un gagnant](docs/ecrans.png)
 
 ## Comment ça marche
@@ -22,7 +24,11 @@ Il y a toujours au moins un perdant. Les réglages sont gardés d'une partie à 
 
 Un iPhone suit 5 doigts au maximum, donc l'app s'y limite à 5 joueurs. Sur Android, la limite dépend du téléphone (souvent 10).
 
-## Lancer l'app
+## Mise en ligne
+
+Le site est hébergé sur Vercel, branché sur ce repo : chaque push sur `main` le met à jour. `npm run build` crée la même version dans `dist/`.
+
+## Lancer l'app en développement
 
 Il faut [Node.js](https://nodejs.org) 22.18 ou plus récent, et [Expo Go](https://expo.dev/go) sur le téléphone.
 
