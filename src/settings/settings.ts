@@ -1,8 +1,13 @@
 import type { Rules } from '../game/round.ts';
 
-export type Settings = Rules & { seconds: number; vibrations: boolean };
+export type Settings = Rules & {
+  seconds: number;
+  vibrations: boolean;
+  /** Un toucher pose un joueur numéroté, sans garder le doigt : pour jouer à plus que l'écran ne suit de doigts. */
+  tap: boolean;
+};
 
-export const defaultSettings: Settings = { winners: 1, players: null, seconds: 3, vibrations: true };
+export const defaultSettings: Settings = { winners: 1, players: null, seconds: 3, vibrations: true, tap: false };
 
 export const SECONDS = { min: 1, max: 10 };
 
@@ -35,7 +40,7 @@ export function parseSettings(json: string | null): Settings {
   }
   if (typeof raw !== 'object' || raw === null) return defaultSettings;
 
-  let settings: Settings = { ...defaultSettings, vibrations: raw.vibrations !== false };
+  let settings: Settings = { ...defaultSettings, vibrations: raw.vibrations !== false, tap: raw.tap === true };
   if (Number.isInteger(raw.seconds)) settings = setSeconds(settings, raw.seconds as number);
   if (Number.isInteger(raw.winners)) settings = setWinners(settings, raw.winners as number);
   if (Number.isInteger(raw.players)) settings = setPlayers(settings, raw.players as number);
@@ -46,3 +51,6 @@ export function describeRules({ winners, players }: Rules): string {
   const who = winners === 1 ? '1 gagnant' : `${winners} gagnants`;
   return players === null ? `${who} parmi les doigts posés` : `${who} sur ${players} joueurs`;
 }
+
+/** Avec les joueurs posés d'un toucher, c'est GO qui lance le tirage, pas un nombre de joueurs. */
+export const tapRules = ({ winners }: Rules): Rules => ({ winners, players: null });

@@ -2,9 +2,11 @@ import { memo, useLayoutEffect, useRef, type CSSProperties } from 'react';
 
 import type { Positions } from '../game/positions';
 import type { Finger, Phase } from '../game/round';
-import { colors, fingerColor } from '../theme';
+import { colors, fingerColor, fonts } from '../theme';
 
 const SIZE = 200;
+/** Plus petit quand les joueurs sont nombreux. */
+const COMPACT = 116;
 /** Longueur du faisceau avant mise à l'échelle. */
 const BEAM = 1000;
 /** Les lampes sont accrochées un peu au-dessus de l'écran. */
@@ -17,6 +19,8 @@ type Props = {
   positions: Positions;
   phase: Phase;
   won: boolean;
+  /** Numéro du joueur, écrit au milieu d'une lumière plus petite. */
+  label?: string;
   reduceMotion: boolean;
 };
 
@@ -26,8 +30,9 @@ const BOUNCE = 'cubic-bezier(0.3, 1.3, 0.5, 1)';
  * Version navigateur : le faisceau et la lumière ne changent que de position, de taille et
  * d'opacité, que la carte graphique anime sans redessiner.
  */
-export const Spotlight = memo(function Spotlight({ finger, positions, phase, won, reduceMotion }: Props) {
+export const Spotlight = memo(function Spotlight({ finger, positions, phase, won, label, reduceMotion }: Props) {
   const color = fingerColor(finger.color);
+  const size = label ? COMPACT : SIZE;
   const anchor = useRef<HTMLDivElement>(null);
   const light = useRef<HTMLDivElement>(null);
   const beam = useRef<HTMLDivElement>(null);
@@ -71,6 +76,8 @@ export const Spotlight = memo(function Spotlight({ finger, positions, phase, won
         ref={beam}
         style={{
           ...beamStyle,
+          left: -size / 2,
+          width: size,
           backgroundImage: `linear-gradient(${color}, transparent 130%)`,
           opacity: off ? 0 : 0.34,
         }}
@@ -80,12 +87,19 @@ export const Spotlight = memo(function Spotlight({ finger, positions, phase, won
           ref={light}
           style={{
             ...lightStyle,
+            left: -size / 2,
+            top: -size / 2,
+            width: size,
+            height: size,
+            lineHeight: `${size}px`,
             backgroundImage: `radial-gradient(circle, ${colors.bulb} 0 34%, ${color} 70%)`,
             opacity: off ? 0 : 1,
-            transform: `scale(${over && won ? 1.35 : 1})`,
+            transform: `scale(${over && won ? (label ? 1.3 : 1.35) : 1})`,
             transition: over ? `transform ${reduceMotion ? 0 : 450}ms ${BOUNCE}, opacity 350ms` : undefined,
           }}
-        />
+        >
+          {label}
+        </div>
       </div>
     </>
   );
@@ -95,19 +109,17 @@ const anchorStyle: CSSProperties = { position: 'absolute', left: 0, top: 0, zInd
 
 const lightStyle: CSSProperties = {
   position: 'absolute',
-  left: -SIZE / 2,
-  top: -SIZE / 2,
-  width: SIZE,
-  height: SIZE,
+  color: colors.shade,
+  fontFamily: fonts.title,
+  fontSize: 52,
+  textAlign: 'center',
   borderRadius: '50%',
   willChange: 'transform, opacity',
 };
 
 const beamStyle: CSSProperties = {
   position: 'absolute',
-  left: -SIZE / 2,
   top: 0,
-  width: SIZE,
   height: BEAM,
   zIndex: 1,
   transformOrigin: '50% 0',

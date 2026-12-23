@@ -27,7 +27,7 @@ test('des réglages abîmés sont ignorés, les bons sont relus', () => {
   for (const bad of [null, '', '{', 'null', '3', '{"winners":"2","players":2.5}']) {
     assert.deepEqual(parseSettings(bad), defaultSettings);
   }
-  const saved = { winners: 2, players: 6, seconds: 5, vibrations: false };
+  const saved = { winners: 2, players: 6, seconds: 5, vibrations: false, tap: true };
   assert.deepEqual(parseSettings(JSON.stringify(saved)), saved);
   assert.equal(parseSettings(JSON.stringify({ ...saved, players: 50 })).players, 50);
 });
@@ -35,4 +35,9 @@ test('des réglages abîmés sont ignorés, les bons sont relus', () => {
 test('les règles se lisent en une phrase', () => {
   assert.equal(describeRules({ winners: 1, players: null }), '1 gagnant parmi les doigts posés');
   assert.equal(describeRules({ winners: 2, players: 6 }), '2 gagnants sur 6 joueurs');
+});
+
+test('le mode « un toucher, un joueur » est gardé', () => {
+  assert.equal(parseSettings('{"tap":true}').tap, true);
+  assert.equal(parseSettings('{"tap":"oui"}').tap, false);
 });

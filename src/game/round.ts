@@ -30,10 +30,19 @@ export type Touch = { id: string; x: number; y: number };
 export type Action =
   | { type: 'down'; touches: Touch[]; active: string[]; rules: Rules; now: number }
   | { type: 'up'; ids: string[]; rules: Rules }
+  /** Mode « un toucher, un joueur » : les joueurs restent posés sans garder le doigt. */
+  | { type: 'place'; touches: Touch[] }
+  | { type: 'undo' }
+  | { type: 'go'; rules: Rules }
+  | { type: 'again' }
+  | { type: 'clear' }
   | { type: 'draw'; countdown: number; winners: string[]; positions: Touch[]; now: number };
 
 /** Durée pendant laquelle un doigt reposé par erreur n'efface pas le résultat. */
 export const RESULT_HOLD_MS = 1200;
+
+/** Plus près que ça d'un joueur déjà posé, un toucher est un double appui, ou cacherait son numéro. */
+export const TOO_CLOSE = 70;
 
 export const initialRound: Round = {
   phase: 'waiting',
@@ -107,6 +116,31 @@ export function roundReducer(round: Round, action: Action): Round {
       if (fingers.length === round.fingers.length) return base;
       return withFingers(base, fingers, action.rules);
     }
+
+    case 'place': {
+      if (round.phase !== 'waiting') return round;
+      const fingers = [...round.fingers];
+      for (const touch of action.touches) {
+        if (fingers.some((finger) => Math.hypot(finger.x - touch.x, finger.y - touch.y) < TOO_CLOSE)) continue;
+        fingers.push({ ...touch, color: freeColor(fingers) });
+      }
+      return { ...round, fingers };
+    }
+
+    case 'undo':
+      if (round.phase === 'counting') return { ...round, phase: 'waiting' };
+      if (round.phase === 'result') return round;
+      return { ...round, fingers: round.fingers.slice(0, -1) };
+
+    case 'go':
+      if (round.phase !== 'waiting' || !canDraw(round.fingers.length, action.rules)) return round;
+      return { ...round, phase: 'counting', countdown: round.countdown + 1 };
+
+    case 'again':
+      return round.phase === 'result' ? { ...round, phase: 'waiting', winners: [] } : round;
+
+    case 'clear':
+      return { ...round, phase: 'waiting', fingers: [], winners: [], touching: [], number: round.number + 1 };
 
     case 'draw': {
       // Un tirage lancé par un compte à rebours déjà interrompu est ignoré.

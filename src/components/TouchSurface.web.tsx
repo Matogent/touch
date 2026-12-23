@@ -30,6 +30,14 @@ export function TouchSurface({ handlers, children }: { handlers: TouchHandlers; 
       element.addEventListener(name, listen, { passive: false });
       return () => element.removeEventListener(name, listen);
     });
+    // À la souris, un clic suffit pour poser un joueur dans le mode « un toucher, un joueur ».
+    const click = ({ pageX, pageY }: MouseEvent) => {
+      const mouse = [{ id: 'souris', x: pageX, y: pageY }];
+      handlers.down(mouse, mouse);
+      handlers.up(mouse);
+    };
+    element.addEventListener('mousedown', click);
+    stop.push(() => element.removeEventListener('mousedown', click));
     return () => stop.forEach((remove) => remove());
   }, [handlers]);
 

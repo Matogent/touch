@@ -4,7 +4,7 @@ import { StyleSheet, Text } from 'react-native';
 import { colors, fonts } from '../theme';
 
 /** Les secondes restantes. À remonter (avec `key`) à chaque nouveau départ. */
-export function Countdown({ seconds }: { seconds: number }) {
+export function Countdown({ seconds, compact = false }: { seconds: number; compact?: boolean }) {
   const [left, setLeft] = useState(seconds);
 
   useEffect(() => {
@@ -12,9 +12,10 @@ export function Countdown({ seconds }: { seconds: number }) {
     return () => clearInterval(ticks);
   }, []);
 
-  return <Text style={styles.number}>{left}</Text>;
+  return <Text style={[styles.number, compact && styles.compact]}>{left}</Text>;
 }
 
 const styles = StyleSheet.create({
   number: { fontFamily: fonts.title, fontSize: 96, lineHeight: 108, color: colors.light, textAlign: 'center' },
+  compact: { fontSize: 72, lineHeight: 80 },
 });

@@ -13,6 +13,14 @@ Chaque joueur pose un doigt sur l'écran, l'app tire au sort un ou plusieurs gag
 3. La salle s'éteint : seuls les gagnants restent dans la lumière.
 4. Levez tous les doigts, puis reposez-les pour rejouer.
 
+### À 6 joueurs ou plus
+
+Le bouton **6 joueurs ou +** évite de garder les doigts posés :
+
+1. Chaque toucher pose un joueur, avec son numéro au milieu du projecteur. **Annuler** retire le dernier.
+2. **GO** lance le compte à rebours, puis le tirage. **Annuler** l'arrête.
+3. **Rejouer** garde les mêmes numéros, **Effacer** repart de zéro.
+
 | Réglage | Valeurs |
 | --- | --- |
 | Gagnants | 1 ou plus |
@@ -22,7 +30,7 @@ Chaque joueur pose un doigt sur l'écran, l'app tire au sort un ou plusieurs gag
 
 Il y a toujours au moins un perdant. Les réglages sont gardés d'une partie à l'autre.
 
-L'app ne limite pas le nombre de doigts, mais chaque écran a son maximum : 5 sur un iPhone, souvent 10 sur Android. Au-delà de 5, un iPhone annule tous les doigts.
+L'app ne limite pas le nombre de doigts, mais chaque écran a son maximum : 5 sur un iPhone, souvent 10 sur Android. Au-delà de 5, un iPhone annule tous les doigts : passez alors au mode 6 joueurs ou +.
 
 ## Mise en ligne
 

@@ -107,3 +107,40 @@ test('le tirage retient la dernière position de chaque doigt', () => {
   });
   assert.deepEqual(result.fingers.map(({ x, y }) => [x, y]), [[0, 0], [30, 40]]);
 });
+
+const place = (round: Round, ...spots: [string, number][]) =>
+  roundReducer(round, { type: 'place', touches: spots.map(([id, x]) => ({ id, x, y: 0 })) });
+const go = (round: Round, rules = auto) => roundReducer(round, { type: 'go', rules });
+
+test('un toucher pose un joueur qui reste, sans lancer le compte à rebours', () => {
+  const round = place(place(initialRound, ['a', 0]), ['b', 100], ['c', 200]);
+  assert.deepEqual(round.fingers.map((finger) => finger.id), ['a', 'b', 'c']);
+  assert.equal(round.phase, 'waiting');
+});
+
+test('un double appui au même endroit ne pose pas deux joueurs', () => {
+  assert.equal(place(place(initialRound, ['a', 0]), ['b', 20]).fingers.length, 1);
+});
+
+test('GO attend au moins un perdant, puis plus personne ne peut se poser', () => {
+  assert.equal(go(place(initialRound, ['a', 0])).phase, 'waiting');
+  const counting = go(place(initialRound, ['a', 0], ['b', 100]));
+  assert.equal(counting.phase, 'counting');
+  assert.equal(place(counting, ['c', 200]).fingers.length, 2);
+  assert.equal(go(counting).countdown, counting.countdown);
+});
+
+test('annuler arrête le compte à rebours, puis retire le dernier joueur', () => {
+  const counting = go(place(initialRound, ['a', 0], ['b', 100]));
+  const stopped = roundReducer(counting, { type: 'undo' });
+  assert.deepEqual([stopped.phase, stopped.fingers.length], ['waiting', 2]);
+  assert.equal(draw(stopped, ['a']).phase, 'waiting');
+  assert.deepEqual(roundReducer(stopped, { type: 'undo' }).fingers.map((finger) => finger.id), ['a']);
+});
+
+test('rejouer garde les joueurs, effacer les retire', () => {
+  const result = draw(go(place(initialRound, ['a', 0], ['b', 100])), ['b']);
+  const again = roundReducer(result, { type: 'again' });
+  assert.deepEqual([again.phase, again.fingers.length, again.winners.length], ['waiting', 2, 0]);
+  assert.equal(roundReducer(result, { type: 'clear' }).fingers.length, 0);
+});
