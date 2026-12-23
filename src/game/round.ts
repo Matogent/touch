@@ -9,6 +9,7 @@ export type Rules = {
   players: number | null;
 };
 
+/** `x` et `y` : là où le doigt s'est posé, puis là où il était au moment du tirage. */
 export type Finger = { id: string; x: number; y: number; color: number };
 
 export type Round = {
@@ -28,11 +29,9 @@ export type Touch = { id: string; x: number; y: number };
 
 export type Action =
   | { type: 'down'; touches: Touch[]; active: string[]; rules: Rules; now: number }
-  | { type: 'move'; touches: Touch[] }
   | { type: 'up'; ids: string[]; rules: Rules }
-  | { type: 'draw'; countdown: number; winners: string[]; now: number };
+  | { type: 'draw'; countdown: number; winners: string[]; positions: Touch[]; now: number };
 
-export const MAX_FINGERS = 10;
 /** Durée pendant laquelle un doigt reposé par erreur n'efface pas le résultat. */
 export const RESULT_HOLD_MS = 1200;
 
@@ -95,22 +94,10 @@ export function roundReducer(round: Round, action: Action): Round {
       // Un doigt dont le système n'a jamais signalé le départ ne doit pas rester en jeu.
       const fingers = base.fingers.filter((finger) => touching.includes(finger.id));
       for (const touch of action.touches) {
-        if (fingers.length >= MAX_FINGERS) break;
         if (fingers.some((finger) => finger.id === touch.id)) continue;
         fingers.push({ ...touch, color: freeColor(fingers) });
       }
       return withFingers(base, fingers, action.rules);
-    }
-
-    case 'move': {
-      if (round.phase === 'result') return round;
-      return {
-        ...round,
-        fingers: round.fingers.map((finger) => {
-          const touch = action.touches.find((t) => t.id === finger.id);
-          return touch ? { ...finger, x: touch.x, y: touch.y } : finger;
-        }),
-      };
     }
 
     case 'up': {
@@ -124,7 +111,16 @@ export function roundReducer(round: Round, action: Action): Round {
     case 'draw': {
       // Un tirage lancé par un compte à rebours déjà interrompu est ignoré.
       if (round.phase !== 'counting' || action.countdown !== round.countdown) return round;
-      return { ...round, phase: 'result', winners: action.winners, drawnAt: action.now };
+      return {
+        ...round,
+        phase: 'result',
+        fingers: round.fingers.map((finger) => ({
+          ...finger,
+          ...action.positions.find((position) => position.id === finger.id),
+        })),
+        winners: action.winners,
+        drawnAt: action.now,
+      };
     }
   }
 }

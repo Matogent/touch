@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Animated, Easing, StyleSheet, useWindowDimensions } from 'react-native';
 
 import type { Finger } from '../game/round';
-import { fingerColors } from '../theme';
+import { fingerColor } from '../theme';
 
 const SIZE = 100;
 
@@ -29,7 +29,7 @@ export function Flood({ finger, reduceMotion }: { finger: Finger; reduceMotion: 
       style={[
         styles.flood,
         {
-          backgroundColor: fingerColors[finger.color],
+          backgroundColor: fingerColor(finger.color),
           left: finger.x - SIZE / 2,
           top: finger.y - SIZE / 2,
           opacity: reduceMotion ? progress : 1,

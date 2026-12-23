@@ -16,7 +16,7 @@ function down(round: Round, ids: string[], rules = auto, now = 0): Round {
 }
 const up = (round: Round, ids: string[], rules = auto) => roundReducer(round, { type: 'up', ids, rules });
 const draw = (round: Round, winners: string[], now = 0) =>
-  roundReducer(round, { type: 'draw', countdown: round.countdown, winners, now });
+  roundReducer(round, { type: 'draw', countdown: round.countdown, winners, positions: [], now });
 
 test('il faut toujours au moins un perdant', () => {
   assert.equal(canDraw(1, auto), false);
@@ -55,7 +55,7 @@ test('un doigt qui arrive ou part relance le compte à rebours', () => {
 test('un compte à rebours interrompu ne peut plus tirer', () => {
   const two = down(initialRound, ['a', 'b']);
   const three = down(two, ['c']);
-  const late = roundReducer(three, { type: 'draw', countdown: two.countdown, winners: ['a'], now: 0 });
+  const late = roundReducer(three, { type: 'draw', countdown: two.countdown, winners: ['a'], positions: [], now: 0 });
   assert.equal(late.phase, 'counting');
 });
 
@@ -91,4 +91,19 @@ test('un doigt fantôme est retiré au prochain appui', () => {
 test('chaque doigt a sa propre couleur, même après un départ', () => {
   const round = down(up(down(initialRound, ['a', 'b', 'c']), ['b']), ['d']);
   assert.equal(new Set(round.fingers.map((f) => f.color)).size, 3);
+});
+
+test("aucune limite sur le nombre de doigts, et toujours une couleur chacun", () => {
+  const ids = Array.from({ length: 40 }, (_, i) => String(i));
+  const round = down(initialRound, ids);
+  assert.equal(round.fingers.length, 40);
+  assert.equal(new Set(round.fingers.map((f) => f.color)).size, 40);
+});
+
+test('le tirage retient la dernière position de chaque doigt', () => {
+  const two = down(initialRound, ['a', 'b']);
+  const result = roundReducer(two, {
+    type: 'draw', countdown: two.countdown, winners: ['b'], positions: [{ id: 'b', x: 30, y: 40 }], now: 0,
+  });
+  assert.deepEqual(result.fingers.map(({ x, y }) => [x, y]), [[0, 0], [30, 40]]);
 });

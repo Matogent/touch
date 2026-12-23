@@ -2,18 +2,17 @@ import { Modal, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 're
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { SECONDS, setPlayers, setSeconds, setWinners, type Settings } from '../settings/settings';
-import { colors, fingerColors, fonts } from '../theme';
+import { colors, fingerColor, fonts } from '../theme';
 import { Stepper } from './Stepper';
 
 type Props = {
   visible: boolean;
   settings: Settings;
-  maxPlayers: number;
   onChange: (settings: Settings) => void;
   onClose: () => void;
 };
 
-export function SettingsPanel({ visible, settings, maxPlayers, onChange, onClose }: Props) {
+export function SettingsPanel({ visible, settings, onChange, onClose }: Props) {
   const insets = useSafeAreaInsets();
   const { winners, players, seconds, vibrations } = settings;
 
@@ -28,10 +27,8 @@ export function SettingsPanel({ visible, settings, maxPlayers, onChange, onClose
             label="Gagnants"
             hint="Combien de doigts sont tirés au sort."
             value={String(winners)}
-            onLess={winners > 1 ? () => onChange(setWinners(settings, winners - 1, maxPlayers)) : undefined}
-            onMore={
-              winners < maxPlayers - 1 ? () => onChange(setWinners(settings, winners + 1, maxPlayers)) : undefined
-            }
+            onLess={winners > 1 ? () => onChange(setWinners(settings, winners - 1)) : undefined}
+            onMore={() => onChange(setWinners(settings, winners + 1))}
           />
           <Stepper
             label="Joueurs"
@@ -41,12 +38,8 @@ export function SettingsPanel({ visible, settings, maxPlayers, onChange, onClose
                 : `Le tirage attend exactement ${players} doigts.`
             }
             value={players === null ? 'Auto' : String(players)}
-            onLess={players !== null ? () => onChange(setPlayers(settings, players - 1, maxPlayers)) : undefined}
-            onMore={
-              players !== maxPlayers
-                ? () => onChange(setPlayers(settings, (players ?? winners) + 1, maxPlayers))
-                : undefined
-            }
+            onLess={players !== null ? () => onChange(setPlayers(settings, players - 1)) : undefined}
+            onMore={() => onChange(setPlayers(settings, (players ?? winners) + 1))}
           />
           <Stepper
             label="Compte à rebours"
@@ -61,7 +54,7 @@ export function SettingsPanel({ visible, settings, maxPlayers, onChange, onClose
               accessibilityLabel="Vibrations"
               value={vibrations}
               onValueChange={(value) => onChange({ ...settings, vibrations: value })}
-              trackColor={{ false: colors.dusk, true: fingerColors[2] }}
+              trackColor={{ false: colors.dusk, true: fingerColor(2) }}
               thumbColor={colors.paper}
             />
           </View>
@@ -87,7 +80,7 @@ const styles = StyleSheet.create({
   done: {
     height: 64,
     borderRadius: 32,
-    backgroundColor: fingerColors[1],
+    backgroundColor: fingerColor(1),
     alignItems: 'center',
     justifyContent: 'center',
     width: '100%',

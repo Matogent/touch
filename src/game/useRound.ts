@@ -1,8 +1,9 @@
 import * as Haptics from 'expo-haptics';
-import { useEffect, useMemo, useReducer, useRef } from 'react';
+import { useEffect, useMemo, useReducer, useRef, useState } from 'react';
 import type { GestureResponderEvent, NativeTouchEvent } from 'react-native';
 
 import type { Settings } from '../settings/settings';
+import { createPositions } from './positions';
 import { initialRound, pick, roundReducer, type Touch } from './round';
 
 const toTouch = (touch: NativeTouchEvent): Touch => ({
@@ -17,6 +18,7 @@ const list = (touches: ArrayLike<NativeTouchEvent>) => Array.from(touches, toTou
 /** Relie l'écran tactile, le compte à rebours et les vibrations à la manche en cours. */
 export function useRound(settings: Settings) {
   const [round, dispatch] = useReducer(roundReducer, initialRound);
+  const [positions] = useState(createPositions);
   const { winners, players, seconds, vibrations } = settings;
   const rules = useMemo(() => ({ winners, players }), [winners, players]);
 
@@ -35,34 +37,40 @@ export function useRound(settings: Settings) {
     const end = setTimeout(() => {
       clearInterval(ticks);
       const ids = latest.current.round.fingers.map((finger) => finger.id);
-      dispatch({ type: 'draw', countdown, winners: pick(ids, winners), now: Date.now() });
+      dispatch({ type: 'draw', countdown, winners: pick(ids, winners), positions: positions.all(), now: Date.now() });
       latest.current.buzz(() => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success));
     }, seconds * 1000);
     return () => {
       clearInterval(ticks);
       clearTimeout(end);
     };
-  }, [round.phase, round.countdown, seconds, winners]);
+  }, [round.phase, round.countdown, seconds, winners, positions]);
 
   const lift = ({ nativeEvent }: GestureResponderEvent) =>
     dispatch({ type: 'up', ids: list(nativeEvent.changedTouches).map((touch) => touch.id), rules });
 
   const touchHandlers = {
     onTouchStart: ({ nativeEvent }: GestureResponderEvent) => {
+      const touches = list(nativeEvent.changedTouches);
+      const active = list(nativeEvent.touches).map((touch) => touch.id);
+      positions.keep(active);
+      positions.set(touches);
       dispatch({
         type: 'down',
-        touches: list(nativeEvent.changedTouches),
-        active: list(nativeEvent.touches).map((touch) => touch.id),
+        touches,
+        active,
         rules,
         now: Date.now(),
       });
       if (round.phase !== 'result') buzz(() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light));
     },
-    onTouchMove: ({ nativeEvent }: GestureResponderEvent) =>
-      dispatch({ type: 'move', touches: list(nativeEvent.changedTouches) }),
+    // Ne passe pas par React : seul le disque concerné bouge, sans recalculer l'écran.
+    onTouchMove: ({ nativeEvent }: GestureResponderEvent) => {
+      if (round.phase !== 'result') positions.set(list(nativeEvent.changedTouches));
+    },
     onTouchEnd: lift,
     onTouchCancel: lift,
   };
 
-  return { round, touchHandlers };
+  return { round, positions, touchHandlers };
 }

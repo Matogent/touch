@@ -7,7 +7,7 @@ export const colors = {
 };
 
 /** Une couleur par doigt, dans l'ordre d'arrivée. Toutes lisibles sous un texte `ink`. */
-export const fingerColors = [
+const palette = [
   '#FF7A5C', // corail
   '#FFD23F', // jaune
   '#3DDBB0', // menthe
@@ -19,6 +19,10 @@ export const fingerColors = [
   '#5FE3F0', // lagon
   '#F3E9D8', // sable
 ];
+
+/** Au-delà de la palette, l'angle d'or donne des teintes toujours différentes. */
+export const fingerColor = (index: number) =>
+  palette[index] ?? `hsl(${Math.round(index * 137.5) % 360}, 85%, 72%)`;
 
 export const fonts = {
   title: 'Unbounded_700Bold',

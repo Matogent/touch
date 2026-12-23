@@ -6,14 +6,14 @@ import { defaultSettings, parseSettings, type Settings } from './settings';
 const KEY = 'touch.settings';
 
 /** Réglages gardés sur le téléphone. `null` tant qu'ils ne sont pas relus. */
-export function useSettings(maxPlayers: number) {
+export function useSettings() {
   const [settings, setSettings] = useState<Settings | null>(null);
 
   useEffect(() => {
     AsyncStorage.getItem(KEY)
-      .then((json) => setSettings(parseSettings(json, maxPlayers)))
+      .then((json) => setSettings(parseSettings(json)))
       .catch(() => setSettings(defaultSettings));
-  }, [maxPlayers]);
+  }, []);
 
   const update = useCallback((next: Settings) => {
     setSettings(next);

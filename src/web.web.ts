@@ -10,5 +10,3 @@ export function setUpWeb() {
     });
   }
 }
-
-export const isIPhone = /iPhone|iPod/.test(navigator.userAgent);

@@ -15,14 +15,14 @@ Chaque joueur pose un doigt sur l'écran, l'app tire au sort un ou plusieurs gag
 
 | Réglage | Valeurs |
 | --- | --- |
-| Gagnants | de 1 à 9 |
-| Joueurs | automatique, ou un nombre exact jusqu'à 10 |
+| Gagnants | 1 ou plus |
+| Joueurs | automatique, ou un nombre exact |
 | Compte à rebours | de 1 à 10 secondes |
 | Vibrations | oui ou non |
 
 Il y a toujours au moins un perdant. Les réglages sont gardés d'une partie à l'autre.
 
-Un iPhone suit 5 doigts au maximum, donc l'app s'y limite à 5 joueurs. Sur Android, la limite dépend du téléphone (souvent 10).
+L'app ne limite pas le nombre de doigts, mais chaque écran a son maximum : 5 sur un iPhone, souvent 10 sur Android. Au-delà de 5, un iPhone annule tous les doigts.
 
 ## Mise en ligne
 
@@ -49,4 +49,5 @@ npm run typecheck
 - `src/game/round.ts` : les règles d'une manche et le tirage, sans React
 - `src/game/useRound.ts` : écran tactile, compte à rebours, vibrations
 - `src/settings/` : réglages et sauvegarde
-- `src/components/` : disques, anneaux, panneau de réglages
+- `src/game/positions.ts` : position des doigts, tenue hors de React pour rester fluide
+- `src/components/` : disques, anneaux, panneau de réglages (`.web.tsx` : version navigateur)

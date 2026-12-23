@@ -1,14 +1,16 @@
-import { useEffect, useRef } from 'react';
+import { memo, useEffect, useRef } from 'react';
 import { Animated, Easing, StyleSheet } from 'react-native';
 
+import type { Positions } from '../game/positions';
 import type { Finger, Phase } from '../game/round';
-import { colors, fingerColors } from '../theme';
+import { colors, fingerColor } from '../theme';
 
-export const DISC = 112;
+const DISC = 112;
 const RING = DISC * 2;
 
 type Props = {
   finger: Finger;
+  positions: Positions;
   phase: Phase;
   countdown: number;
   seconds: number;
@@ -17,11 +19,14 @@ type Props = {
 };
 
 /** Le disque sous un doigt. Un anneau se referme dessus pendant le compte à rebours. */
-export function FingerDisc({ finger, phase, countdown, seconds, won, reduceMotion }: Props) {
-  const color = fingerColors[finger.color];
+export const FingerDisc = memo(function FingerDisc({ finger, positions, phase, countdown, seconds, won, reduceMotion }: Props) {
+  const color = fingerColor(finger.color);
+  const place = useRef(new Animated.ValueXY({ x: finger.x, y: finger.y })).current;
   const scale = useRef(new Animated.Value(reduceMotion ? 1 : 0)).current;
   const opacity = useRef(new Animated.Value(1)).current;
   const ring = useRef(new Animated.Value(0)).current;
+
+  useEffect(() => positions.follow(finger.id, (x, y) => place.setValue({ x, y })), [positions, finger.id, place]);
 
   useEffect(() => {
     if (phase === 'result') {
@@ -48,15 +53,13 @@ export function FingerDisc({ finger, phase, countdown, seconds, won, reduceMotio
   }, [phase, countdown, seconds, ring]);
 
   return (
-    <>
+    <Animated.View style={[styles.anchor, { transform: place.getTranslateTransform() }]}>
       {phase === 'counting' && (
         <Animated.View
           style={[
             styles.ring,
             {
               borderColor: color,
-              left: finger.x - RING / 2,
-              top: finger.y - RING / 2,
               transform: [{ scale: ring.interpolate({ inputRange: [0, 1], outputRange: [1, DISC / RING] }) }],
             },
           ]}
@@ -68,18 +71,17 @@ export function FingerDisc({ finger, phase, countdown, seconds, won, reduceMotio
           {
             backgroundColor: color,
             borderColor: phase === 'result' && won ? colors.paper : color,
-            left: finger.x - DISC / 2,
-            top: finger.y - DISC / 2,
             opacity,
             transform: [{ scale }],
           },
         ]}
       />
-    </>
+    </Animated.View>
   );
-}
+});
 
 const styles = StyleSheet.create({
-  disc: { position: 'absolute', width: DISC, height: DISC, borderRadius: DISC / 2, borderWidth: 7 },
-  ring: { position: 'absolute', width: RING, height: RING, borderRadius: RING / 2, borderWidth: 5 },
+  anchor: { position: 'absolute', left: 0, top: 0 },
+  disc: { position: 'absolute', left: -DISC / 2, top: -DISC / 2, width: DISC, height: DISC, borderRadius: DISC / 2, borderWidth: 7 },
+  ring: { position: 'absolute', left: -RING / 2, top: -RING / 2, width: RING, height: RING, borderRadius: RING / 2, borderWidth: 5 },
 });

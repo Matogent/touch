@@ -12,7 +12,7 @@ import { useRound } from './game/useRound';
 import { describeRules, type Settings } from './settings/settings';
 import { colors, fonts } from './theme';
 
-type Props = { settings: Settings; maxPlayers: number; onSettings: (settings: Settings) => void };
+type Props = { settings: Settings; onSettings: (settings: Settings) => void };
 
 function message({ phase, fingers, winners, touching }: Round, rules: Settings): { title: string; detail: string } {
   if (phase === 'result') {
@@ -33,10 +33,10 @@ function message({ phase, fingers, winners, touching }: Round, rules: Settings):
   };
 }
 
-export function GameScreen({ settings, maxPlayers, onSettings }: Props) {
+export function GameScreen({ settings, onSettings }: Props) {
   useKeepAwake();
   const insets = useSafeAreaInsets();
-  const { round, touchHandlers } = useRound(settings);
+  const { round, positions, touchHandlers } = useRound(settings);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [reduceMotion, setReduceMotion] = useState(false);
 
@@ -68,6 +68,7 @@ export function GameScreen({ settings, maxPlayers, onSettings }: Props) {
             <FingerDisc
               key={`${round.number}-${finger.id}`}
               finger={finger}
+              positions={positions}
               phase={round.phase}
               countdown={round.countdown}
               seconds={settings.seconds}
@@ -95,7 +96,6 @@ export function GameScreen({ settings, maxPlayers, onSettings }: Props) {
       <SettingsPanel
         visible={settingsOpen}
         settings={settings}
-        maxPlayers={maxPlayers}
         onChange={onSettings}
         onClose={() => setSettingsOpen(false)}
       />
