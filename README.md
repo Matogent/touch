@@ -9,8 +9,8 @@ Chaque joueur pose un doigt sur l'écran, l'app tire au sort un ou plusieurs gag
 ## Comment ça marche
 
 1. Choisissez les règles dans **Réglages**.
-2. Posez un doigt chacun. Un anneau se referme autour de chaque doigt pendant le compte à rebours. Il repart à zéro si un doigt arrive ou s'en va.
-3. Les perdants disparaissent, les gagnants restent. Avec un seul gagnant, sa couleur remplit l'écran.
+2. Posez un doigt chacun. Un projecteur se braque sur chaque doigt et le compte à rebours démarre. Il repart à zéro si un doigt arrive ou s'en va.
+3. La salle s'éteint : seuls les gagnants restent dans la lumière.
 4. Levez tous les doigts, puis reposez-les pour rejouer.
 
 | Réglage | Valeurs |
@@ -50,4 +50,4 @@ npm run typecheck
 - `src/game/useRound.ts` : écran tactile, compte à rebours, vibrations
 - `src/settings/` : réglages et sauvegarde
 - `src/game/positions.ts` : position des doigts, tenue hors de React pour rester fluide
-- `src/components/` : disques, anneaux, panneau de réglages (`.web.tsx` : version navigateur)
+- `src/components/` : rideau, projecteurs, compte à rebours, panneau de réglages (`.web.tsx` : version navigateur)

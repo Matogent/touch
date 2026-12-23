@@ -11,17 +11,18 @@ setUpWeb();
 
 export default function App() {
   const [fontsLoaded, fontError] = useFonts({
-    Unbounded_400Regular: require('./assets/fonts/Unbounded_400Regular.ttf'),
-    Unbounded_700Bold: require('./assets/fonts/Unbounded_700Bold.ttf'),
+    Limelight_400Regular: require('./assets/fonts/Limelight_400Regular.ttf'),
+    Figtree_500Medium: require('./assets/fonts/Figtree_500Medium.ttf'),
+    Figtree_700Bold: require('./assets/fonts/Figtree_700Bold.ttf'),
   });
   const [settings, setSettings] = useSettings();
 
   return (
-    <SafeAreaProvider style={{ backgroundColor: colors.night }}>
+    <SafeAreaProvider style={{ backgroundColor: colors.shade }}>
       {settings && (fontsLoaded || fontError) ? (
         <GameScreen settings={settings} onSettings={setSettings} />
       ) : (
-        <View style={{ flex: 1, backgroundColor: colors.night }} />
+        <View style={{ flex: 1, backgroundColor: colors.shade }} />
       )}
     </SafeAreaProvider>
   );

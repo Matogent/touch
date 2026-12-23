@@ -1,30 +1,37 @@
 export const colors = {
-  night: '#2A1A5E',
-  dusk: '#3D2A80',
-  mist: '#C9BDF0',
-  paper: '#FFFFFF',
-  ink: '#1C1042',
+  /** Rideau : du pli le plus sombre au plus clair. */
+  shade: '#4D0713',
+  curtain: '#7D0F22',
+  fold: '#A51C33',
+  /** Salle éteinte. */
+  dark: '#120205',
+  /** Textes et boutons. */
+  light: '#FFF1CF',
+  glow: '#F6CFAE',
+  /** Cœur d'un projecteur. */
+  bulb: '#FFFDF2',
 };
 
-/** Une couleur par doigt, dans l'ordre d'arrivée. Toutes lisibles sous un texte `ink`. */
+/** Le filtre de couleur de chaque projecteur, dans l'ordre d'arrivée des doigts. */
 const palette = [
-  '#FF7A5C', // corail
-  '#FFD23F', // jaune
-  '#3DDBB0', // menthe
-  '#5CB8FF', // ciel
-  '#FF8AD0', // rose
-  '#B5E550', // anis
-  '#FFA63D', // mandarine
-  '#D3B0FF', // lilas
-  '#5FE3F0', // lagon
-  '#F3E9D8', // sable
+  '#FFD45E', // ambre
+  '#FF8FC4', // rose
+  '#8FD2FF', // ciel
+  '#A4EC94', // vert tendre
+  '#CFA8FF', // lilas
+  '#FFAB66', // orange
+  '#7DF0DC', // lagon
+  '#FFFFFF', // blanc
+  '#FF8A7A', // corail
+  '#DDF26B', // anis
 ];
 
 /** Au-delà de la palette, l'angle d'or donne des teintes toujours différentes. */
 export const fingerColor = (index: number) =>
-  palette[index] ?? `hsl(${Math.round(index * 137.5) % 360}, 85%, 72%)`;
+  palette[index] ?? `hsl(${Math.round(index * 137.5) % 360}, 90%, 76%)`;
 
 export const fonts = {
-  title: 'Unbounded_700Bold',
-  text: 'Unbounded_400Regular',
+  title: 'Limelight_400Regular',
+  text: 'Figtree_500Medium',
+  bold: 'Figtree_700Bold',
 };

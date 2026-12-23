@@ -6,7 +6,7 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
-    "backgroundColor": "#2A1A5E",
+    "backgroundColor": "#4D0713",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.matogent.touch"
@@ -14,7 +14,7 @@
     "android": {
       "package": "com.matogent.touch",
       "adaptiveIcon": {
-        "backgroundColor": "#2A1A5E",
+        "backgroundColor": "#4D0713",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       }

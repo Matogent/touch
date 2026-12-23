@@ -43,19 +43,19 @@ function StepButton({ sign, name, onPress }: { sign: string; name: string; onPre
 
 const styles = StyleSheet.create({
   row: { gap: 4 },
-  label: { fontFamily: fonts.title, fontSize: 18, color: colors.paper },
-  hint: { fontFamily: fonts.text, fontSize: 13, lineHeight: 20, color: colors.mist },
+  label: { fontFamily: fonts.bold, fontSize: 18, color: colors.light },
+  hint: { fontFamily: fonts.text, fontSize: 15, lineHeight: 21, color: colors.glow },
   controls: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 8 },
-  value: { fontFamily: fonts.title, fontSize: 32, color: colors.paper },
+  value: { fontFamily: fonts.title, fontSize: 34, color: colors.light },
   button: {
     width: 60,
     height: 60,
     borderRadius: 30,
-    backgroundColor: colors.dusk,
+    backgroundColor: colors.light,
     alignItems: 'center',
     justifyContent: 'center',
   },
   disabled: { opacity: 0.35 },
   pressed: { transform: [{ scale: 0.92 }] },
-  sign: { fontFamily: fonts.title, fontSize: 24, lineHeight: 30, color: colors.paper },
+  sign: { fontFamily: fonts.bold, fontSize: 26, lineHeight: 32, color: colors.shade },
 });

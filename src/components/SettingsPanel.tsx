@@ -54,8 +54,10 @@ export function SettingsPanel({ visible, settings, onChange, onClose }: Props) {
               accessibilityLabel="Vibrations"
               value={vibrations}
               onValueChange={(value) => onChange({ ...settings, vibrations: value })}
-              trackColor={{ false: colors.dusk, true: fingerColor(2) }}
-              thumbColor={colors.paper}
+              trackColor={{ false: colors.shade, true: fingerColor(0) }}
+              thumbColor={vibrations ? colors.shade : colors.light}
+              // Le navigateur ignore thumbColor quand l'interrupteur est allumé.
+              {...{ activeThumbColor: colors.shade }}
             />
           </View>
         </ScrollView>
@@ -72,15 +74,15 @@ export function SettingsPanel({ visible, settings, onChange, onClose }: Props) {
 }
 
 const styles = StyleSheet.create({
-  panel: { flex: 1, backgroundColor: colors.night, paddingHorizontal: 24, gap: 16 },
+  panel: { flex: 1, backgroundColor: colors.curtain, paddingHorizontal: 24, gap: 16 },
   content: { gap: 32, paddingBottom: 16, width: '100%', maxWidth: 480, alignSelf: 'center' },
-  title: { fontFamily: fonts.title, fontSize: 30, color: colors.paper },
+  title: { fontFamily: fonts.title, fontSize: 36, color: colors.light },
   switchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  switchLabel: { fontFamily: fonts.title, fontSize: 18, color: colors.paper },
+  switchLabel: { fontFamily: fonts.bold, fontSize: 18, color: colors.light },
   done: {
     height: 64,
     borderRadius: 32,
-    backgroundColor: fingerColor(1),
+    backgroundColor: colors.light,
     alignItems: 'center',
     justifyContent: 'center',
     width: '100%',
@@ -88,5 +90,5 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   pressed: { transform: [{ scale: 0.98 }] },
-  doneText: { fontFamily: fonts.title, fontSize: 18, color: colors.ink },
+  doneText: { fontFamily: fonts.bold, fontSize: 18, color: colors.shade },
 });
