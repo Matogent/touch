@@ -1,0 +1,17 @@
+{
+  "name": "Touch",
+  "short_name": "Touch",
+  "description": "Posez vos doigts sur l'écran, l'app tire au sort un ou plusieurs gagnants.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2A1A5E",
+  "theme_color": "#2A1A5E",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>%WEB_TITLE%</title>
+    <meta name="description" content="Posez vos doigts sur l'écran, l'app tire au sort un ou plusieurs gagnants." />
+    <meta name="theme-color" content="#2A1A5E" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Touch" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta property="og:title" content="Touch" />
+    <meta property="og:description" content="Posez vos doigts, l'app choisit qui gagne." />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <style id="expo-reset">
+      html,
+      body {
+        height: 100%;
+        background: #2a1a5e;
+      }
+      body {
+        overflow: hidden;
+        overscroll-behavior: none;
+        -webkit-touch-callout: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #root {
+        display: flex;
+        height: 100%;
+        height: 100dvh;
+        flex: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>Activez JavaScript pour jouer à Touch.</noscript>
+    <div id="root"></div>
+  </body>
+</html>
